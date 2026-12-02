@@ -268,9 +268,9 @@ Roteiro de testes manuais das regras de negócio:
 
 | Nome | Disciplina | Curso |
 |---------|---------------|----------|
-| Thiago Duarte Machado | Desenvolvimento de Interfaces Web | Engenharia de Software – PUC Minas |
+| Thiago Duarte Machado | Desenvolvimento de Interfaces Web | Ciências da Computação – PUC Minas |
 
-Professor: **Prof. Dr. João Paulo Carneiro Aramuni**
+Professor: **Prof. João Paulo Carneiro Aramuni**
 
 ---
 
