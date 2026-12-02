@@ -5,6 +5,7 @@ export const moeda = (v) => Cobranca.formatarMoeda(v);
 
 export function dataBR(iso) {
   if (!iso) return '-';
+  if (iso.length > 10) return new Date(iso).toLocaleDateString('pt-BR');
   const [a, m, d] = iso.slice(0, 10).split('-');
   return `${d}/${m}/${a}`;
 }

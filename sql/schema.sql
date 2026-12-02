@@ -6,6 +6,7 @@ drop table if exists public.periodos_matricula cascade;
 drop table if exists public.perfis             cascade;
 drop table if exists public.cursos             cascade;
 drop function if exists public.handle_new_user()               cascade;
+drop function if exists public.hoje()                          cascade;
 drop function if exists public.tipo_usuario_atual()            cascade;
 drop function if exists public.is_secretaria()                 cascade;
 drop function if exists public.validar_matricula()             cascade;
@@ -74,6 +75,11 @@ create table public.cobrancas (
   atualizado_em timestamptz not null default now(),
   unique (aluno_id, periodo_id)
 );
+
+create function public.hoje()
+returns date language sql stable as $$
+  select (now() at time zone 'America/Sao_Paulo')::date;
+$$;
 
 create function public.tipo_usuario_atual()
 returns text language sql stable security definer set search_path = public as $$
@@ -156,7 +162,7 @@ begin
   select * into v_disc from public.disciplinas where id = new.disciplina_id for update;
   select * into v_periodo from public.periodos_matricula where id = v_disc.periodo_id;
 
-  if v_periodo.encerrado or current_date not between v_periodo.data_inicio and v_periodo.data_fim then
+  if v_periodo.encerrado or public.hoje() not between v_periodo.data_inicio and v_periodo.data_fim then
     raise exception 'O período de matrículas de % não está aberto.', v_periodo.semestre;
   end if;
 
@@ -200,7 +206,7 @@ begin
     return old;
   end if;
 
-  if (v_periodo.encerrado or current_date not between v_periodo.data_inicio and v_periodo.data_fim)
+  if (v_periodo.encerrado or public.hoje() not between v_periodo.data_inicio and v_periodo.data_fim)
      and not public.is_secretaria() then
     raise exception 'Cancelamento fora do período de matrículas de %.', v_periodo.semestre;
   end if;
@@ -331,7 +337,7 @@ insert into public.cursos (nome, creditos) values
   ('Ciência da Computação', 260);
 
 insert into public.periodos_matricula (semestre, data_inicio, data_fim) values
-  ('2027/1', current_date, current_date + 30);
+  ('2027/1', public.hoje() - 1, public.hoje() + 30);
 
 insert into public.disciplinas (codigo, nome, curso_id, periodo_id, creditos, valor)
 select v.codigo, v.nome, c.id, p.id, v.creditos, v.valor
