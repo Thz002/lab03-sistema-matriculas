@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@600;700;800&display=swap");
+
+/* Identidade visual do protótipo "Portal de Matrículas | PUC Minas" */
+:root {
+  --sm-navy: #08295f;
+  --sm-blue: #0a397c;
+  --sm-blue-bright: #1259a8;
+  --sm-gold: #e9bc20;
+  --sm-ink: #13233a;
+  --sm-muted: #647187;
+  --sm-success: #168461;
+  --sm-primaria: var(--sm-blue);
+  --sm-primaria-escura: var(--sm-navy);
+  --sm-fundo: #f7f8fa;
+  --bs-body-font-family: "DM Sans", system-ui, sans-serif;
+  --bs-body-color: var(--sm-ink);
+}
+
+body {
+  background: var(--sm-fundo);
+  min-height: 100vh;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.navbar-sm {
+  background: var(--sm-navy);
+  border-bottom: 3px solid var(--sm-gold);
+}
+
+.navbar-sm .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.navbar-sm .brand-logo-sm {
+  height: 38px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.page-header {
+  padding: 1.75rem 0 1rem;
+}
+
+.page-header h1 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+.card-header {
+  background: #fff;
+  font-weight: 600;
+}
+
+.stat-card .stat-valor {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.stat-card .stat-rotulo {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+.progress-vagas {
+  height: 6px;
+  min-width: 80px;
+}
+
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+}
+
+.table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--bs-secondary-color);
+  font-weight: 600;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--sm-primaria);
+  --bs-btn-border-color: var(--sm-primaria);
+  --bs-btn-hover-bg: var(--sm-primaria-escura);
+  --bs-btn-hover-border-color: var(--sm-primaria-escura);
+}
+
+.nav-tabs .nav-link {
+  color: var(--bs-body-color);
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  color: var(--sm-primaria);
+}
