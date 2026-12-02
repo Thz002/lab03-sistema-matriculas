@@ -1,0 +1,17 @@
+{
+  "name": "lab03-sistema-matriculas",
+  "version": "1.0.0",
+  "description": "Sistema de Matrículas - Lab03 DIW (HTML, CSS, JavaScript, Bootstrap 5 e Supabase)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "diagramas": "python docs/gerar_diagramas.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Thiago Duarte Machado",
+  "license": "UNLICENSED"
+}

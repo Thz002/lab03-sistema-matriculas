@@ -156,8 +156,7 @@ Front-end estático organizado em camadas. Não há servidor próprio: o navegad
 ## Instalação e Execução
 
 ### Pré-requisitos
-- Um navegador moderno
-- Um servidor HTTP local (os módulos ES **não funcionam** abrindo o arquivo direto com `file://`). Opções: extensão **Live Server** do VS Code, `npx serve .` ou `python -m http.server 5500`
+- [Node.js](https://nodejs.org) 18 ou superior
 - Um projeto no [Supabase](https://supabase.com)
 
 ### 1. Banco de dados (Supabase)
@@ -165,20 +164,24 @@ Front-end estático organizado em camadas. Não há servidor próprio: o navegad
 2. Cole o conteúdo de [`sql/schema.sql`](sql/schema.sql) e clique em **Run**.
    >  O script **apaga e recria** as tabelas do sistema. Rode só em um banco de desenvolvimento.
 3. Abra o sistema e crie sua conta pela tela de cadastro. **A primeira conta criada vira secretaria automaticamente**; as próximas entram como aluno.
-4. Pela aba **Usuários** da secretaria, transforme em professor quem for lecionar e atribua os professores às disciplinas.
+4. Se o projeto exigir confirmação de e-mail, clique no link recebido ou confirme a conta pelo SQL Editor:
+   ```sql
+   update auth.users set email_confirmed_at = now() where email_confirmed_at is null;
+   ```
+5. Pela aba **Usuários** da secretaria, transforme em professor quem for lecionar e atribua os professores às disciplinas.
 
 ### 2. Configuração
 A URL do projeto e a **chave publicável** ficam em [`js/supabaseClient.js`](js/supabaseClient.js). A chave publicável pode aparecer no front-end; quem protege os dados são as políticas RLS. **Nunca** coloque a chave secreta (`sb_secret_...`) no código.
 
 ### 3. Executar
 ```bash
-python -m http.server 5500
-# acesse http://localhost:5500
+npm install
+npm start
 ```
+Acesse **http://localhost:3000**. O `npm start` sobe um servidor estático simples ([`server.mjs`](server.mjs), sem dependências). A porta 3000 é a *Site URL* padrão do Supabase, então os links de confirmação e de recuperação de senha voltam para o sistema. Para usar outra porta: `PORT=5500 npm start`.
 
 ### Configuração do Supabase Auth
-- Em **Authentication > URL Configuration**, coloque em *Site URL* o endereço onde o sistema roda (ex.: `http://localhost:5500` ou a URL do GitHub Pages). É para lá que apontam os links de confirmação de e-mail e de recuperação de senha.
-- Para testar sem confirmar e-mail, desative *Confirm email* em **Authentication > Providers > Email**.
+- Em **Authentication > URL Configuration**, coloque em *Site URL* o endereço onde o sistema roda (ex.: `http://localhost:3000` ou a URL do GitHub Pages). É para lá que apontam os links de confirmação de e-mail e de recuperação de senha.
 - A primeira conta cadastrada vira **secretaria**; as demais entram como **aluno**, e a secretaria transforma em professor quem for lecionar, pela aba **Usuários**.
 
 ---
@@ -188,6 +191,8 @@ python -m http.server 5500
 ```
 .
 ├── README.md
+├── package.json               # npm start
+├── server.mjs                 # servidor estático local
 ├── index.html                 # login e cadastro
 ├── aluno.html                 # painel do aluno
 ├── professor.html             # painel do professor
