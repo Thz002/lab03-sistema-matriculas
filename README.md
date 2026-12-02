@@ -7,7 +7,7 @@
   <tr>
     <td width="800px">
       <div align="justify">
-        Projeto do <b>Laboratório 03</b> da disciplina <b>Desenvolvimento de Interfaces Web (DIW)</b>, do curso de Engenharia de Software da PUC Minas. O sistema substitui o processo manual de matrícula: a <i>secretaria</i> cadastra cursos, disciplinas e períodos; o <i>aluno</i> escolhe até 4 disciplinas obrigatórias e 2 optativas dentro do período de matrículas; o <i>professor</i> consulta os alunos de cada turma; e o <i>sistema de cobranças</i> é notificado a cada matrícula. Front-end em <b>HTML5, CSS3, JavaScript e Bootstrap 5</b>, com <b>Supabase</b> (PostgreSQL + Auth) como banco de dados e autenticação.
+        Projeto do <b>Laboratório 03</b> da disciplina <b>Desenvolvimento de Interfaces Web (DIW)</b>, do curso de Ciência da Computação da PUC Minas. O sistema substitui o processo manual de matrícula: a <i>secretaria</i> cadastra cursos, disciplinas e períodos; o <i>aluno</i> escolhe até 4 disciplinas obrigatórias e 2 optativas dentro do período de matrículas; o <i>professor</i> consulta os alunos de cada turma; e o <i>sistema de cobranças</i> é notificado a cada matrícula. Front-end em <b>HTML5, CSS3, JavaScript e Bootstrap 5</b>, com <b>Supabase</b> (PostgreSQL + Auth) como banco de dados e autenticação.
       </div>
     </td>
     <td>
@@ -268,7 +268,7 @@ Roteiro de testes manuais das regras de negócio:
 
 | Nome | Disciplina | Curso |
 |---------|---------------|----------|
-| Thiago Duarte Machado | Desenvolvimento de Interfaces Web | Engenharia de Software – PUC Minas |
+| Thiago Duarte Machado | Desenvolvimento de Interfaces Web | Ciência da Computação – PUC Minas |
 
 Professor: **Prof. Dr. João Paulo Carneiro Aramuni**
 
