@@ -3,7 +3,6 @@ import { Matricula } from '../models/Matricula.js';
 import { verificar } from './util.js';
 
 export const MatriculaService = {
-  /** Matrículas do aluno em um semestre, com os dados da disciplina. */
   async listarDoAluno(alunoId, periodoId) {
     const rows = verificar(
       await supabase
@@ -16,7 +15,6 @@ export const MatriculaService = {
     return rows.map((r) => new Matricula(r));
   },
 
-  /** Alunos matriculados numa disciplina (usado pelo professor). */
   async listarPorDisciplina(disciplinaId) {
     const rows = verificar(
       await supabase
@@ -30,7 +28,6 @@ export const MatriculaService = {
       .sort((a, b) => (a.alunoNome || '').localeCompare(b.alunoNome || ''));
   },
 
-  /** O trigger do banco valida as regras e notifica o sistema de cobranças. */
   async criar(matricula) {
     const row = verificar(
       await supabase.from('matriculas').insert(matricula.toRow()).select().single(),

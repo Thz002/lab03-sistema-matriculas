@@ -8,7 +8,6 @@ export const CursoService = {
     return rows.map((r) => new Curso(r));
   },
 
-  /** @param {Curso} curso */
   async criar(curso) {
     curso.validar();
     const row = verificar(await supabase.from('cursos').insert(curso.toRow()).select().single());

@@ -1,7 +1,6 @@
-// Disciplina ofertada no currículo de um semestre.
 export class Disciplina {
-  static MAX_ALUNOS = 60; // ao atingir, as inscrições são encerradas
-  static MIN_ALUNOS = 3;  // abaixo disso, é cancelada ao fim do período
+  static MAX_ALUNOS = 60;
+  static MIN_ALUNOS = 3;
 
   constructor({
     id = null, codigo, nome, curso_id, periodo_id, professor_id = null,
@@ -19,7 +18,7 @@ export class Disciplina {
     this.creditos = Number(creditos);
     this.valor = Number(valor);
     this.totalInscritos = total_inscritos;
-    this.status = status; // 'aberta' | 'ativa' | 'cancelada'
+    this.status = status;
     this.maxAlunos = max_alunos;
     this.minAlunos = min_alunos;
   }
@@ -32,12 +31,10 @@ export class Disciplina {
     return this.vagasRestantes() > 0;
   }
 
-  /** Aceita novas matrículas? */
   estaAberta() {
     return this.status === 'aberta' && this.temVaga();
   }
 
-  /** Resultado esperado ao fim do período: 'ativa' (>= 3 alunos) ou 'cancelada'. */
   avaliarAtivacao() {
     return this.totalInscritos >= this.minAlunos ? 'ativa' : 'cancelada';
   }

@@ -1,7 +1,6 @@
 import { AuthService } from '../services/AuthService.js';
 import { esc, dataBR, erro, montarNavbar, linhaVazia, BADGE_STATUS } from './ui.js';
 
-/** @type {import('../models/Professor.js').Professor} */
 const professor = await AuthService.exigirTipo('professor');
 montarNavbar(professor);
 

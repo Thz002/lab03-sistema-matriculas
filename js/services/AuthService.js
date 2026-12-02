@@ -8,18 +8,12 @@ const CLASSES = { aluno: Aluno, professor: Professor, secretaria: Secretaria };
 export const PAGINA_LOGIN = 'index.html';
 
 export const AuthService = {
-  /** Login com e-mail e senha (Supabase Auth). Devolve Aluno, Professor ou Secretaria. */
   async login(email, senha) {
     const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
     if (error) throw new Error('E-mail ou senha inválidos.');
     return this.getUsuarioAtual();
   },
 
-  /**
-   * Cadastro de aluno. O trigger `handle_new_user` cria o perfil (tipo 'aluno');
-   * professores e secretaria são definidos pela secretaria.
-   * Se o projeto exigir confirmação de e-mail, `session` volta null.
-   */
   async cadastrar({ nome, email, senha, cpf, nascimento, celular }) {
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -49,7 +43,6 @@ export const AuthService = {
     window.location.href = PAGINA_LOGIN;
   },
 
-  /** Usuário logado já instanciado na classe certa, ou null. */
   async getUsuarioAtual() {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return null;
@@ -63,15 +56,11 @@ export const AuthService = {
     window.location.href = usuario.getPaginaInicial();
   },
 
-  /**
-   * Protege uma página: sem login volta para o login; tipo errado vai para a página certa.
-   * @param {'aluno'|'professor'|'secretaria'} tipo
-   */
   async exigirTipo(tipo) {
     const usuario = await this.getUsuarioAtual();
     if (!usuario) {
       window.location.href = PAGINA_LOGIN;
-      return new Promise(() => {}); // interrompe o carregamento da página
+      return new Promise(() => {});
     }
     if (usuario.tipo !== tipo) {
       this.redirecionarPorTipo(usuario);

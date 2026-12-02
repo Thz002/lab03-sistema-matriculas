@@ -1,7 +1,6 @@
 import { supabase } from '../supabaseClient.js';
 import { verificar } from './util.js';
 
-// Acesso à tabela `perfis` (dados extras dos usuários do Supabase Auth).
 export const UsuarioService = {
   async obterPerfil(id) {
     return verificar(await supabase.from('perfis').select('*').eq('id', id).maybeSingle());
@@ -13,7 +12,6 @@ export const UsuarioService = {
     return verificar(await query);
   },
 
-  /** Secretaria altera tipo e/ou curso de um usuário. */
   async atualizar(id, { tipo, curso_id }) {
     const dados = {};
     if (tipo !== undefined) dados.tipo = tipo;

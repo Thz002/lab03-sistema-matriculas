@@ -6,7 +6,6 @@ import {
   esc, moeda, dataBR, mostrarMensagem, erro, montarNavbar, comCarregando, linhaVazia, BADGE_STATUS,
 } from './ui.js';
 
-/** @type {import('../models/Aluno.js').Aluno} */
 const aluno = await AuthService.exigirTipo('aluno');
 montarNavbar(aluno);
 

@@ -2,11 +2,9 @@ import { AuthService } from '../services/AuthService.js';
 
 const $ = (id) => document.getElementById(id);
 
-// Já está logado? Vai direto para a página do seu perfil.
 const usuarioLogado = await AuthService.getUsuarioAtual().catch(() => null);
 if (usuarioLogado) AuthService.redirecionarPorTipo(usuarioLogado);
 
-// ------------------------------------------------------------ utilidades
 function alerta(el, texto, tipo = 'danger') {
   el.className = `alert auth-alert alert-${tipo}`;
   el.textContent = texto;
@@ -40,7 +38,6 @@ document.querySelectorAll('[data-mostrar-senha]').forEach((btn) => {
   });
 });
 
-// ------------------------------------------------------------ login
 $('formLogin').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const form = ev.target;
@@ -68,7 +65,6 @@ $('btnEsqueci').addEventListener('click', async () => {
   }
 });
 
-// ------------------------------------------------------------ cadastro (2 etapas)
 let etapa = 1;
 
 function irParaEtapa(n) {
@@ -154,7 +150,6 @@ $('formCadastro').addEventListener('submit', async (ev) => {
   }
 });
 
-// ------------------------------------------------------------ navegação
 $('btnIrCadastro').addEventListener('click', () => { irParaEtapa(1); mostrarTela('cadastro'); });
 $('btnIrLogin').addEventListener('click', () => mostrarTela('login'));
 $('btnVoltar').addEventListener('click', () => (etapa === 2 ? irParaEtapa(1) : mostrarTela('login')));

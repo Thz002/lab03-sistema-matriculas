@@ -10,13 +10,11 @@ export const PeriodoService = {
     return rows.map((r) => new PeriodoMatricula(r));
   },
 
-  /** O período aberto hoje; se não houver, o mais recente (ou null). */
   async obterAtual() {
     const periodos = await this.listar();
     return periodos.find((p) => p.estaAberto()) ?? periodos[0] ?? null;
   },
 
-  /** @param {PeriodoMatricula} periodo */
   async criar(periodo) {
     periodo.validar();
     const row = verificar(
@@ -29,10 +27,6 @@ export const PeriodoService = {
     verificar(await supabase.from('periodos_matricula').delete().eq('id', id));
   },
 
-  /**
-   * Encerra o período: disciplinas com >= 3 alunos ficam ativas, as demais são canceladas.
-   * @returns {Promise<{disciplina_nome: string, qtd_inscritos: number, situacao: string}[]>}
-   */
   async encerrar(id) {
     return verificar(await supabase.rpc('encerrar_periodo', { p_periodo: id }));
   },

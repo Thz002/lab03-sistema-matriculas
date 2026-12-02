@@ -1,9 +1,3 @@
-"""
-Gera os diagramas UML do projeto em PNG (docs/*.png).
-
-Uso:  python docs/gerar_diagramas.py
-Requer: matplotlib  (pip install matplotlib)
-"""
 from pathlib import Path
 
 import matplotlib
@@ -25,22 +19,20 @@ CAB_SERV = "#7dd3fc"
 FUNDO_UC = "#e8f0fe"
 BORDA_UC = "#3b5bdb"
 
-FS = 9.5                       # fonte padrão (pt)
-PX = DPI_TELA / 72             # px por pt
-CW = 0.60 * FS * PX            # largura média de caractere (px)
-LH = FS * PX * 1.45            # altura de linha (px)
+FS = 9.5
+PX = DPI_TELA / 72
+CW = 0.60 * FS * PX
+LH = FS * PX * 1.45
 PAD = 8
-
 
 def nova_figura(w, h):
     fig = plt.figure(figsize=(w / DPI_TELA, h / DPI_TELA), dpi=DPI_TELA)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, w)
-    ax.set_ylim(h, 0)  # y cresce para baixo, como em tela
+    ax.set_ylim(h, 0)
     ax.axis("off")
     fig.patch.set_facecolor("white")
     return fig, ax
-
 
 def salvar(fig, nome):
     caminho = PASTA / nome
@@ -48,10 +40,8 @@ def salvar(fig, nome):
     plt.close(fig)
     print("gerado:", caminho)
 
-
-# --------------------------------------------------------------------- setas
 def _cabeca(ax, p_ant, p_fim, tipo):
-    """Desenha a ponta em p_fim, vindo de p_ant."""
+
     import math
 
     dx, dy = p_fim[0] - p_ant[0], p_fim[1] - p_ant[1]
@@ -74,7 +64,6 @@ def _cabeca(ax, p_ant, p_fim, tipo):
         ax.plot([x - ux * L + px * W, x, x - ux * L - px * W], [y - uy * L + py * W, y, y - uy * L - py * W],
                 color=LINHA, lw=1.2, zorder=5)
 
-
 def ligar(ax, pontos, fim=None, inicio=None, tracejado=False, rotulo=None, rot_pos=None,
           mult_ini=None, mult_fim=None, cor=LINHA):
     xs, ys = zip(*pontos)
@@ -92,8 +81,6 @@ def ligar(ax, pontos, fim=None, inicio=None, tracejado=False, rotulo=None, rot_p
             texto, dx, dy = mult
             ax.text(a[0] + dx, a[1] + dy, texto, fontsize=FS - 0.5, color=TINTA, ha="center", va="center", zorder=6)
 
-
-# --------------------------------------------------------------------- classes
 class Caixa:
     def __init__(self, x, y, w, h):
         self.x, self.y, self.w, self.h = x, y, w, h
@@ -118,14 +105,12 @@ class Caixa:
     def dir(self, dy=0):
         return (self.x + self.w, self.cy + dy)
 
-
 def medir_classe(nome, atributos, metodos, estereotipo=None):
     linhas = [nome] + atributos + metodos + ([f"«{estereotipo}»"] if estereotipo else [])
     w = max(len(s) for s in linhas) * CW + 2 * PAD + 6
     cab = LH * (2 if estereotipo else 1) + PAD
     h = cab + max(len(atributos), 1) * LH + PAD + max(len(metodos), 1) * LH + PAD
     return w, h
-
 
 def classe(ax, x, y, nome, atributos, metodos, estereotipo=None, abstrata=False, servico=False, largura=None):
     w, h = medir_classe(nome, atributos, metodos, estereotipo)
@@ -151,7 +136,6 @@ def classe(ax, x, y, nome, atributos, metodos, estereotipo=None, abstrata=False,
         ax.text(x + PAD, yy + LH / 2, m, va="center", fontsize=FS, color=TINTA, family="monospace", zorder=4)
         yy += LH
     return Caixa(x, y, w, h)
-
 
 def diagrama_classes():
     fig, ax = nova_figura(1780, 1240)
@@ -215,7 +199,6 @@ def diagrama_classes():
                       "+ listarPorPeriodo(periodoId): Cobranca[]",
                       "+ marcarComoPaga(id): void"], estereotipo="service", servico=True)
 
-    # herança (barramento comum)
     yb = 300
     ligar(ax, [aluno.topo(), (aluno.cx, yb)])
     ligar(ax, [professor.topo(), (professor.cx, yb)])
@@ -223,50 +206,41 @@ def diagrama_classes():
     ligar(ax, [(aluno.cx, yb), (secretaria.cx, yb)])
     ligar(ax, [(usuario.cx, yb), usuario.base()], fim="heranca")
 
-    # Aluno 1 -- 0..6 Matricula
     ligar(ax, [aluno.base(-60), (aluno.cx - 60, matricula.y)], rotulo="realiza",
           rot_pos=(aluno.cx - 60, (aluno.y + aluno.h + matricula.y) / 2),
           mult_ini=("1", 14, 12), mult_fim=("0..6", 22, -12))
 
-    # Matricula * -- 1 Disciplina
     ym = matricula.y + 70
     ligar(ax, [(matricula.x + matricula.w, ym), (disciplina.x, ym)], rotulo="refere-se a",
           mult_ini=("0..60", 24, -12), mult_fim=("1", -12, -12))
 
-    # Professor 1 -- 0..* Disciplina
     ligar(ax, [professor.base(), (professor.cx, disciplina.y)], rotulo="leciona",
           rot_pos=(professor.cx, (professor.y + professor.h + disciplina.y) / 2),
           mult_ini=("0..1", 22, 12), mult_fim=("0..*", 22, -12))
 
-    # Curso 1 <>-- * Disciplina (composição)
     yc = curso.y + 60
     ligar(ax, [(disciplina.x + disciplina.w, yc), (curso.x, yc)], fim="composicao", rotulo="constituído por",
           mult_ini=("1..*", 22, -12), mult_fim=("1", -30, -12))
 
-    # PeriodoMatricula 1 -- * Disciplina (currículo do semestre)
     yp = periodo.y + 50
     ligar(ax, [(periodo.x, yp), (disciplina.x + disciplina.w - 60, yp),
                (disciplina.x + disciplina.w - 60, disciplina.y + disciplina.h)],
           rotulo="currículo do semestre", rot_pos=((periodo.x + disciplina.x + disciplina.w) / 2 + 20, yp),
           mult_ini=("1", -12, -12), mult_fim=("0..*", 22, 14))
 
-    # Aluno 1 -- * Cobranca (contorna Matricula pela esquerda)
     ya = aluno.y + aluno.h - 20
     ligar(ax, [(aluno.x, ya), (42, ya), (42, cobranca.y + 30), (cobranca.x, cobranca.y + 30)],
           mult_ini=("1", -10, -12), mult_fim=("0..*", -14, -12),
           rotulo="é cobrado", rot_pos=(42, (ya + cobranca.y) / 2 + 120))
 
-    # PeriodoMatricula 1 -- * Cobranca
     yq = periodo.y + periodo.h - 20
     ligar(ax, [(periodo.x, yq), (periodo.x - 40, yq), (periodo.x - 40, 1215), (cobranca.cx, 1215),
                (cobranca.cx, cobranca.y + cobranca.h)],
           mult_ini=("1", -12, -12), mult_fim=("0..*", 20, 12), rotulo="referente a", rot_pos=(720, 1215))
 
-    # SistemaCobrancas ..> Cobranca (gera)
     ys = sistema.y + 50
     ligar(ax, [(sistema.x, ys), (cobranca.x + cobranca.w, ys)], tracejado=True, fim="aberta", rotulo="«gera»")
 
-    # Matricula ..> SistemaCobrancas (notifica)
     xn = matricula.x + matricula.w - 40
     yn = (matricula.y + matricula.h + sistema.y) / 2
     ligar(ax, [(xn, matricula.y + matricula.h), (xn, yn), (sistema.cx, yn), (sistema.cx, sistema.y)],
@@ -274,8 +248,6 @@ def diagrama_classes():
 
     salvar(fig, "diagrama-classes.png")
 
-
-# --------------------------------------------------------------------- casos de uso
 def ator(ax, x, y, nome):
     ax.add_patch(plt.Circle((x, y), 11, fc="white", ec=LINHA, lw=1.5, zorder=3))
     ax.plot([x, x], [y + 11, y + 45], color=LINHA, lw=1.5)
@@ -285,15 +257,13 @@ def ator(ax, x, y, nome):
     ax.text(x, y + 86, nome, ha="center", va="center", fontsize=FS + 1, weight="bold", color=TINTA)
     return (x, y + 35)
 
-
 def caso(ax, x, y, texto, w=250, h=50):
     ax.add_patch(Ellipse((x, y), w, h, fc=FUNDO_UC, ec=BORDA_UC, lw=1.4, zorder=3))
     ax.text(x, y, texto, ha="center", va="center", fontsize=FS, color=TINTA, zorder=4, wrap=True)
     return {"c": (x, y), "w": w, "h": h}
 
-
 def borda(uc, alvo):
-    """Ponto na borda da elipse na direção de alvo."""
+
     import math
 
     (cx, cy), a, b = uc["c"], uc["w"] / 2, uc["h"] / 2
@@ -301,16 +271,13 @@ def borda(uc, alvo):
     t = 1 / math.sqrt((dx / a) ** 2 + (dy / b) ** 2)
     return (cx + dx * t, cy + dy * t)
 
-
 def assoc(ax, ponto_ator, uc):
     ax.plot([ponto_ator[0], borda(uc, ponto_ator)[0]], [ponto_ator[1], borda(uc, ponto_ator)[1]],
             color=LINHA, lw=1.1, zorder=2)
 
-
 def include(ax, de, para, rotulo="«include»"):
     p1, p2 = borda(de, para["c"]), borda(para, de["c"])
     ligar(ax, [p1, p2], tracejado=True, fim="aberta", rotulo=rotulo)
-
 
 def diagrama_casos_de_uso():
     fig, ax = nova_figura(1400, 1040)
@@ -326,7 +293,6 @@ def diagrama_casos_de_uso():
     a_sec = ator(ax, 1290, 470, "Secretaria")
     a_cob = ator(ax, 1290, 860, "Sistema de\nCobranças")
 
-    # generalização: Aluno, Professor e Secretaria são Usuários
     ligar(ax, [(110, 319), (110, 196)], fim="heranca")
     ligar(ax, [(96, 720), (40, 720), (40, 128), (86, 128)], fim="heranca")
     ligar(ax, [(1290, 459), (1290, 50), (110, 50), (110, 84)], fim="heranca")
@@ -363,8 +329,6 @@ def diagrama_casos_de_uso():
 
     salvar(fig, "diagrama-casos-de-uso.png")
 
-
-# --------------------------------------------------------------------- arquitetura
 def bloco(ax, x, y, w, h, titulo, itens, fc, ec):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10", fc=fc, ec=ec, lw=1.5, zorder=2))
     ax.text(x + 14, y + 22, titulo, fontsize=FS + 2, weight="bold", color=TINTA, va="center")
@@ -373,7 +337,6 @@ def bloco(ax, x, y, w, h, titulo, itens, fc, ec):
         ax.text(x + 18, yy, it, fontsize=FS, color=TINTA, family="monospace", va="center")
         yy += LH + 1
     return Caixa(x, y, w, h)
-
 
 def diagrama_arquitetura():
     fig, ax = nova_figura(1300, 700)
@@ -416,7 +379,6 @@ def diagrama_arquitetura():
           rotulo="sessão", rot_pos=(860, 300))
 
     salvar(fig, "diagrama-arquitetura.png")
-
 
 if __name__ == "__main__":
     diagrama_casos_de_uso()

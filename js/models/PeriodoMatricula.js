@@ -1,17 +1,15 @@
-// Período em que os alunos podem se matricular / cancelar matrículas.
 export class PeriodoMatricula {
   constructor({ id = null, semestre, data_inicio, data_fim, encerrado = false }) {
     this.id = id;
     this.semestre = semestre;
-    this.dataInicio = data_inicio; // 'AAAA-MM-DD'
+    this.dataInicio = data_inicio;
     this.dataFim = data_fim;
     this.encerrado = encerrado;
   }
 
-  /** Aberto = não encerrado e a data de hoje está dentro do intervalo. */
   estaAberto(hoje = new Date()) {
     if (this.encerrado) return false;
-    const dia = hoje.toLocaleDateString('sv-SE'); // formato AAAA-MM-DD no fuso local
+    const dia = hoje.toLocaleDateString('sv-SE');
     return dia >= this.dataInicio && dia <= this.dataFim;
   }
 

@@ -2,9 +2,6 @@ import { supabase } from '../supabaseClient.js';
 import { Cobranca } from '../models/Cobranca.js';
 import { verificar } from './util.js';
 
-// Sistema de cobranças. É notificado pelo banco: a cada matrícula/cancelamento,
-// o trigger `apos_matricula` chama `recalcular_cobranca` e atualiza a tabela.
-// Aqui ficam as consultas e ações feitas pela interface.
 export const SistemaCobrancas = {
   async obterDoAluno(alunoId, periodoId) {
     const row = verificar(

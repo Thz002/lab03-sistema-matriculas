@@ -1,5 +1,3 @@
-/* Telas de login e cadastro — portadas do protótipo "Matrículas PUC Minas" (Figma Make) */
-
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .topbar { min-height: 76px; padding: 0 clamp(24px, 4.2vw, 72px); background: white; display: flex; align-items: center; border-bottom: 1px solid #e5e9ef; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--sm-navy); text-decoration: none; }

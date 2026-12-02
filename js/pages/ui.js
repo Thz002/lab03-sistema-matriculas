@@ -1,4 +1,3 @@
-// Funções de interface compartilhadas pelas páginas.
 import { AuthService } from '../services/AuthService.js';
 import { Cobranca } from '../models/Cobranca.js';
 
@@ -10,14 +9,12 @@ export function dataBR(iso) {
   return `${d}/${m}/${a}`;
 }
 
-/** Escapa texto vindo do banco antes de colocar em innerHTML. */
 export function esc(texto) {
   return String(texto ?? '')
     .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
-/** Toast do Bootstrap no canto da tela. tipo: success | danger | warning | info */
 export function mostrarMensagem(texto, tipo = 'success') {
   let area = document.getElementById('toastArea');
   if (!area) {
@@ -42,13 +39,11 @@ export function mostrarMensagem(texto, tipo = 'success') {
 
 export const erro = (e) => mostrarMensagem(e.message || String(e), 'danger');
 
-/** Preenche o nome do usuário na navbar e liga o botão Sair. */
 export function montarNavbar(usuario) {
   document.getElementById('nomeUsuario').textContent = usuario.nome;
   document.getElementById('btnSair').addEventListener('click', () => AuthService.logout());
 }
 
-/** Desabilita o botão enquanto a ação roda (evita clique duplo). */
 export async function comCarregando(botao, acao) {
   const original = botao.innerHTML;
   botao.disabled = true;

@@ -19,7 +19,6 @@ export const DisciplinaService = {
     return rows.map((r) => new Disciplina(r));
   },
 
-  /** @param {Disciplina} disciplina */
   async criar(disciplina) {
     disciplina.validar();
     const row = verificar(

@@ -9,7 +9,6 @@ import {
   esc, moeda, dataBR, mostrarMensagem, erro, montarNavbar, comCarregando, linhaVazia, BADGE_STATUS,
 } from './ui.js';
 
-/** @type {import('../models/Secretaria.js').Secretaria} */
 const secretaria = await AuthService.exigirTipo('secretaria');
 montarNavbar(secretaria);
 
@@ -17,7 +16,6 @@ const $ = (id) => document.getElementById(id);
 const estado = { periodos: [], cursos: [], usuarios: [], disciplinas: [], cobrancas: [] };
 const periodoSelecionado = () => estado.periodos.find((p) => p.id === Number($('selPeriodo').value)) ?? null;
 
-// ---------------------------------------------------------------- carga
 async function carregarTudo() {
   try {
     const [periodos, cursos, usuarios] = await Promise.all([
@@ -53,7 +51,6 @@ async function carregarDoPeriodo() {
   }
 }
 
-// ---------------------------------------------------------------- render
 function renderSelects() {
   const atual = $('selPeriodo').value;
   $('selPeriodo').innerHTML = estado.periodos.map((p) =>
@@ -160,7 +157,6 @@ function renderCobrancas() {
     : linhaVazia(5, 'Nenhuma cobrança neste semestre.');
 }
 
-// ---------------------------------------------------------------- formulários
 function dadosDoForm(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
@@ -200,7 +196,6 @@ $('formDisciplina').addEventListener('submit', async (ev) => {
   } catch (e) { erro(e); }
 });
 
-// ---------------------------------------------------------------- ações nas tabelas
 $('selPeriodo').addEventListener('change', carregarDoPeriodo);
 
 $('tabelaDisciplinas').addEventListener('change', async (ev) => {

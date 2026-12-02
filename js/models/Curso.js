@@ -1,10 +1,8 @@
-// Curso: tem um nome, um número de créditos e é composto por várias disciplinas.
 export class Curso {
   constructor({ id = null, nome, creditos }) {
     this.id = id;
     this.nome = nome;
     this.creditos = Number(creditos);
-    /** @type {import('./Disciplina.js').Disciplina[]} */
     this.disciplinas = [];
   }
 

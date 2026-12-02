@@ -11,7 +11,6 @@ export class Professor extends Usuario {
     return DisciplinaService.listarPorProfessor(this.id);
   }
 
-  /** @param {import('./Disciplina.js').Disciplina} disciplina */
   async listarAlunosMatriculados(disciplina) {
     return MatriculaService.listarPorDisciplina(disciplina.id);
   }
