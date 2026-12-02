@@ -41,7 +41,8 @@ export function mostrarMensagem(texto, tipo = 'success') {
 export const erro = (e) => mostrarMensagem(e.message || String(e), 'danger');
 
 export function montarNavbar(usuario) {
-  document.getElementById('nomeUsuario').textContent = usuario.nome;
+  document.getElementById('nomeUsuario').textContent = `Olá, ${usuario.getPrimeiroNome()}`;
+  document.getElementById('nomeUsuario').title = usuario.nome;
   document.getElementById('btnSair').addEventListener('click', () => AuthService.logout());
 }
 

@@ -116,9 +116,11 @@ function renderOfertadas() {
     } else if (d.status !== 'aberta') {
       acoes = `<span class="badge ${BADGE_STATUS[d.status]}">${esc(d.status)}</span>`;
     } else {
+      const dica = (cheio, limite) => (!aberto ? 'Período de matrículas fechado'
+        : cheio ? `Limite de ${limite} atingido` : '');
       acoes = `<div class="btn-group btn-group-sm">
-        <button class="btn btn-primary" data-matricular="${d.id}" data-tipo="obrigatoria" ${podeMatricular && !cheioObrig ? '' : 'disabled'}>Obrigatória</button>
-        <button class="btn btn-outline-primary" data-matricular="${d.id}" data-tipo="optativa" ${podeMatricular && !cheioOpt ? '' : 'disabled'}>Optativa</button>
+        <button class="btn btn-primary" data-matricular="${d.id}" data-tipo="obrigatoria" title="${dica(cheioObrig, '4 obrigatórias')}" ${podeMatricular && !cheioObrig ? '' : 'disabled'}>Obrigatória</button>
+        <button class="btn btn-outline-primary" data-matricular="${d.id}" data-tipo="optativa" title="${dica(cheioOpt, '2 optativas')}" ${podeMatricular && !cheioOpt ? '' : 'disabled'}>Optativa</button>
       </div>`;
     }
 
